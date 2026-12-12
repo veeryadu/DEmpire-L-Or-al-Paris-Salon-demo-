@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DEmpire | L'Oréal Paris Luxury Salon</title>
+<meta name="description" content="Experience luxury hair styling, professional makeup, bridal beauty and premium salon services at DEmpire L'Oréal Paris Salon, Etah.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#090909;
+ --gold:#d6b36a;
+ --cream:#f6eddd;
+ --muted:#aaa397;
+ --panel:#15130f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--cream);
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+button{font:inherit}
+.gold{color:var(--gold)}
+.container{width:min(1160px,90%);margin:auto}
+header{
+ position:fixed;top:0;width:100%;z-index:100;
+ background:#090909df;backdrop-filter:blur(18px);
+ border-bottom:1px solid #ffffff14;
+}
+nav{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+ width:min(1200px,92%);margin:auto;
+}
+.logo{font-family:'Cormorant Garamond';font-size:30px;
+ letter-spacing:3px;color:var(--gold);font-weight:700}
+.logo small{display:block;font:9px Montserrat;letter-spacing:4px;text-align:center}
+.navlinks{display:flex;gap:27px;align-items:center}
+.navlinks a{font-size:11px;letter-spacing:1.5px;color:#ddd}
+.navlinks a:hover{color:var(--gold)}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:14px 23px;border:1px solid var(--gold);
+ color:var(--gold);font-size:11px;letter-spacing:2px;
+ text-transform:uppercase;transition:.3s;
+}
+.btn:hover{background:var(--gold);color:#090909;
+ transform:translateY(-3px);box-shadow:0 10px 30px #d6b36a30}
+.btn.fill{background:var(--gold);color:#090909}
+.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
+.hero{
+ min-height:760px;position:relative;display:flex;align-items:center;
+ background:
+ linear-gradient(90deg,#080808 0%,#080808dc 40%,#08080840 100%),
+ url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+.hero-content{padding-top:100px;max-width:650px}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:22px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(55px,8vw,105px);line-height:.92;margin-bottom:25px}
+.hero p{max-width:450px;color:#c5beb2;font-size:13px;line-height:2;margin-bottom:32px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{
+ position:absolute;right:6%;bottom:45px;
+ color:var(--gold);font-size:10px;letter-spacing:4px;
+ writing-mode:vertical-rl;
+}
+.section{padding:110px 0}
+.section-title{text-align:center;margin-bottom:55px}
+.section-title h2{font-size:clamp(40px,6vw,65px);margin:12px 0}
+.section-title p{font-size:12px;color:var(--muted);line-height:2}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-img{position:relative;perspective:1000px}
+.about-img img{
+ height:540px;transition:.7s;
+ border:1px solid #d6b36a55;
+}
+.about-img:hover img{transform:rotateY(-5deg) scale(.98)}
+.about-img:after{
+ content:"";position:absolute;inset:18px -18px -18px 18px;
+ border:1px solid var(--gold);z-index:-1;
+}
+.about-text h2{font-size:58px;line-height:1;margin:15px 0 25px}
+.about-text p{color:var(--muted);font-size:13px;line-height:2.2;margin-bottom:25px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:35px}
+.feature{border-top:1px solid #d6b36a66;padding-top:15px}
+.feature b{font-family:'Cormorant Garamond';font-size:24px;color:var(--gold)}
+.feature span{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.services{background:#11100e}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service{
+ background:#191713;border:1px solid #ffffff12;
+ transition:.4s;overflow:hidden;
+}
+.service:hover{transform:translateY(-10px);border-color:var(--gold);
+ box-shadow:0 20px 50px #000}
+.service img{height:240px;transition:.7s}
+.service:hover img{transform:scale(1.08)}
+.service-content{padding:25px}
+.service-content h3{font-size:29px;color:var(--gold);margin-bottom:10px}
+.service-content p{font-size:11px;color:var(--muted);line-height:1.9}
+.service-content span{display:block;margin-top:20px;color:var(--gold);
+ font-size:10px;letter-spacing:2px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery-item{height:290px;overflow:hidden;position:relative}
+.gallery-item img{height:100%;transition:.6s}
+.gallery-item:hover img{transform:scale(1.12)}
+.gallery-item:after{content:"";position:absolute;inset:0;
+ background:linear-gradient(transparent,#0007)}
+.gallery-item span{position:absolute;bottom:20px;left:15px;
+ z-index:2;font-size:11px;letter-spacing:2px}
+.banner{
+ padding:110px 20px;text-align:center;
+ background:linear-gradient(#090909a8,#090909dc),
+ url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+}
+.banner h2{font-size:clamp(45px,7vw,80px);margin:15px 0}
+.banner p{color:#ddd;font-size:12px;line-height:2;margin-bottom:30px}
+.review{
+ border:1px solid #d6b36a44;padding:38px;text-align:center;
+ max-width:650px;margin:auto;background:var(--panel);
+}
+.review .stars{color:var(--gold);letter-spacing:5px;font-size:22px}
+.review h3{font-size:32px;margin:15px}
+.review p{font-size:12px;color:var(--muted);line-height:2}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-card{padding:35px;background:var(--panel);border:1px solid #ffffff15}
+.contact-card h3{font-size:35px;color:var(--gold);margin-bottom:20px}
+.contact-card p{font-size:12px;color:var(--muted);line-height:2.2;margin-bottom:15px}
+.map{width:100%;height:100%;min-height:300px;border:0}
+footer{padding:45px 0;border-top:1px solid #ffffff15;text-align:center}
+footer .logo{margin-bottom:15px}
+footer p{font-size:10px;color:var(--muted);line-height:2}
+.whatsapp{
+ position:fixed;bottom:22px;right:22px;z-index:150;
+ width:58px;height:58px;border-radius:50%;
+ display:grid;place-items:center;background:#25d366;
+ color:white;font-size:27px;box-shadow:0 5px 25px #25d36655;
+ transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.12)}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;width:100%;
+ background:#090909;padding:25px;flex-direction:column}
+ .navlinks.active{display:flex}
+ .menu{display:block}
+ nav>.btn{display:none}
+ .hero{min-height:700px;background-position:60%}
+ .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+ .about-img img{height:400px}
+ .service-grid{grid-template-columns:1fr 1fr}
+ .gallery-grid{grid-template-columns:1fr 1fr}
+ .gallery-item{height:230px}
+ .section{padding:75px 0}
+}
+@media(max-width:480px){
+ .service-grid{grid-template-columns:1fr}
+ .hero{min-height:680px}
+ .hero-content{padding-top:90px}
+ .features{gap:15px}
+ .logo{font-size:25px}
+ .banner{background-attachment:scroll}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+ <a href="#home" class="logo">DEmpire<small>L'ORÉAL PARIS SALON</small></a>
+ <div class="navlinks" id="navlinks">
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#services">SERVICES</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#contact">CONTACT</a>
+ </div>
+ <a class="btn" href="https://wa.me/918467992560">BOOK NOW</a>
+ <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('active')">☰</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">✦ THE ART OF BEAUTY ✦</div>
+   <h1>Beauty is<br><span class="gold">Your Power.</span></h1>
+   <p>Discover a new level of luxury. Experience professional hair styling, beauty treatments and glamorous transformations at DEmpire L'Oréal Paris Salon.</p>
+   <div class="hero-buttons">
+    <a class="btn fill" href="https://wa.me/918467992560?text=Hello%20DEmpire%20Salon%2C%20I%20want%20to%20book%20an%20appointment.">BOOK YOUR VISIT ↗</a>
+    <a class="btn" href="#services">EXPLORE SERVICES</a>
+   </div>
+  </div>
+ </div>
+ <div class="hero-note">LUXURY • BEAUTY • CONFIDENCE</div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid reveal">
+  <div class="about-img">
+   <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=85" alt="Luxury salon interior">
+  </div>
+  <div class="about-text">
+   <div class="eyebrow">WELCOME TO DEMPIRE</div>
+   <h2>Where Beauty Meets <span class="gold">Luxury.</span></h2>
+   <p>Your beauty deserves more than ordinary. Step into an experience designed around style, comfort and professional care. Discover a salon experience where every detail matters.</p>
+   <div class="features">
+    <div class="feature"><b>01</b><span>Professional Styling</span></div>
+    <div class="feature"><b>02</b><span>Premium Experience</span></div>
+    <div class="feature"><b>03</b><span>Beauty & Care</span></div>
+    <div class="feature"><b>04</b><span>Personal Attention</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section services" id="services">
+ <div class="container">
+  <div class="section-title reveal">
+   <div class="eyebrow">OUR EXPERTISE</div>
+   <h2>Signature <span class="gold">Services</span></h2>
+   <p>Discover your look. Define your style.</p>
+  </div>
+  <div class="service-grid">
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=800&q=85" alt="Hair styling">
+    <div class="service-content"><h3>Hair Studio</h3><p>Haircuts, styling, hair spa, colouring and professional hair care.</p><span>DISCOVER YOUR STYLE ↗</span></div>
+   </article>
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85" alt="Professional makeup">
+    <div class="service-content"><h3>Makeup</h3><p>Glamorous makeup looks for parties, events and special occasions.</p><span>OWN YOUR GLAM ↗</span></div>
+   </article>
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Bridal beauty">
+    <div class="service-content"><h3>Bridal Studio</h3><p>Beautiful bridal looks and special occasion beauty styling.</p><span>YOUR DREAM LOOK ↗</span></div>
+   </article>
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85" alt="Beauty treatment">
+    <div class="service-content"><h3>Skin Care</h3><p>Beauty and skin care treatments tailored to your needs.</p><span>GLOW WITH CONFIDENCE ↗</span></div>
+   </article>
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=85" alt="Nail beauty">
+    <div class="service-content"><h3>Nail Art</h3><p>Elegant nail styling and creative beauty details.</p><span>DETAILS MATTER ↗</span></div>
+   </article>
+   <article class="service reveal">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="Personal beauty style">
+    <div class="service-content"><h3>Beauty Makeover</h3><p>Refresh your look with a personalized beauty experience.</p><span>BE YOUR BEST ↗</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-title reveal">
+   <div class="eyebrow">THE BEAUTY EDIT</div>
+   <h2>Our <span class="gold">Gallery</span></h2>
+   <p>Inspiration for your next transformation.</p>
+  </div>
+  <div class="gallery-grid">
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=85" alt="Beauty"><span>BEAUTY</span></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=85" alt="Makeup"><span>MAKEUP</span></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=85" alt="Salon"><span>HAIR</span></div>
+   <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85" alt="Bridal"><span>BRIDAL</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="banner">
+ <div class="eyebrow">YOUR BEAUTY. YOUR RULES.</div>
+ <h2>Ready for a <span class="gold">New Look?</span></h2>
+ <p>Your next transformation starts here.<br>Book your salon experience today.</p>
+ <a class="btn fill" href="https://wa.me/918467992560?text=Hello%20DEmpire%20Salon%2C%20I%20want%20an%20appointment.">BOOK AN APPOINTMENT ↗</a>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-title reveal">
+   <div class="eyebrow">CLIENT EXPERIENCE</div>
+   <h2>Love & <span class="gold">Trust</span></h2>
+  </div>
+  <div class="review reveal">
+   <div class="stars">★★★★★</div>
+   <h3>Beautiful Results. Beautiful Experience.</h3>
+   <p>See real customer feedback and ratings on our Google business listing.</p>
+   <br>
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=DEmpire+L%27Oreal+Paris+Salon+Etah">READ GOOGLE REVIEWS ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container">
+  <div class="section-title reveal">
+   <div class="eyebrow">COME SAY HELLO</div>
+   <h2>Visit <span class="gold">DEmpire</span></h2>
+   <p>Your luxury beauty destination in Etah.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-card reveal">
+    <h3>Let's Connect.</h3>
+    <p>📍 Shikohabad Rd, Prem Nagar, Rani Avanti Bai Nagar, Shrangar Nagar, Etah, Bhagipur, Uttar Pradesh 207001</p>
+    <p>☎ +91 84679 92560</p>
+    <p>◷ Listed hours: 9:00 AM – 8:00 PM</p>
+    <a class="btn fill" href="https://wa.me/918467992560">WHATSAPP US ↗</a>
+    <br><br>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=DEmpire+L%27Oreal+Paris+Salon+Etah">GET DIRECTIONS ↗</a>
+   </div>
+   <iframe class="map" loading="lazy"
+    src="https://maps.google.com/maps?q=DEmpire%20L%27Oreal%20Paris%20Salon%20Etah&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    title="DEmpire Salon location"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <div class="logo">DEmpire<small>L'ORÉAL PARIS SALON</small></div>
+  <p>BEAUTY • LUXURY • CONFIDENCE</p>
+  <p>© 2026 DEmpire L'Oréal Paris Salon. All rights reserved.</p>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918467992560?text=Hello%20DEmpire%20Salon%2C%20I%20want%20to%20book." aria-label="WhatsApp">✆</a>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
